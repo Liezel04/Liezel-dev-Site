@@ -84,7 +84,7 @@ function openPrefilledQuoteEmail() {
 // Open WhatsApp chat with pre-filled quote summary
 function openPrefilledWhatsApp() {
   const parts = buildQuoteMessageParts();
-  const waUrl = 'https://wa.me' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(parts.body);
+  const waUrl = 'https://wa.me/' + 27826698531 + '?text=' + encodeURIComponent(parts.body);
   window.open(waUrl, '_blank', 'noopener');
 }
 
