@@ -360,6 +360,7 @@ h1, h2, h3, .brand {
   left: 8px;
   color: var(--cyan);
 }
+
 /* ================= SECTIONS & GLASS CARDS ================= */
 .section {
   padding: 4.5rem 0;
@@ -546,14 +547,13 @@ canvas {
 /* ================= PROJECT CARDS GRID ================= */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
-@media (max-width: 768px) {
-  .cards-grid {
-    grid-template-columns: 1fr;
-  }
+.highlight-card {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.12);
 }
 
 .card-top {
