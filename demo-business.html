@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Example / Demo Page: Business Showcase (R3,800) | Liezel.dev</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #fffaf3;
+      color: #29180d;
+      line-height: 1.6;
+    }
+
+    /* Sticky Liezel.dev demo preview bar */
+    .dev-demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0b1120;
+      color: #f8fafc;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .back-link { color: #38bdf8; font-weight: 700; text-decoration: none; }
+    .demo-badge {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .request-pkg-btn {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Sample multi-page business showcase styles */
+    .biz-nav {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(180, 83, 9, 0.15);
+    }
+    .biz-brand {
+      font-family: 'Fraunces', serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #431407;
+    }
+    .biz-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .biz-tab {
+      background: #fff;
+      border: 1.5px solid rgba(217, 119, 6, 0.25);
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #431407;
+    }
+    .biz-tab.active, .biz-tab:hover {
+      background: #d97706;
+      color: #fff;
+      border-color: #d97706;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    .biz-hero {
+      background: linear-gradient(135deg, #431407, #7c2d12);
+      color: #fffaf3;
+      border-radius: 28px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+    .biz-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0.4rem 0 0.8rem;
+      line-height: 1.12;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .pill-btn {
+      background: #fff;
+      border: 1.5px solid rgba(217, 119, 6, 0.3);
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: #d97706; color: #fff; border-color: #d97706; }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.6rem;
+    }
+    .item-card {
+      background: #fff;
+      border-radius: 22px;
+      border: 1.5px solid rgba(217, 119, 6, 0.2);
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(67, 20, 7, 0.06);
+      transition: transform 0.25s ease;
+    }
+    .item-card:hover { transform: translateY(-6px); }
+    .item-thumb {
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #7c2d12;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+    }
+    .item-body { padding: 1.35rem; }
+    .item-price { font-weight: 800; color: #b45309; font-size: 1.25rem; }
+
+    /* Contact modal overlay */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2rem;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Liezel.dev preview banner -->
+  <div class="dev-demo-bar">
+    <a href="services.html" class="back-link">← Back to Website Packages</a>
+    <span class="demo-badge">EXAMPLE / DEMO PAGE • Business Showcase Tier (R3,800 / $240 USD)</span>
+    <button type="button" class="request-pkg-btn" onclick="selectPackage('Business Showcase • Up to 5 Pages')">Select Business Package for Quote →</button>
+  </div>
+
+  <!-- Sample 5-page navigation -->
+  <nav class="biz-nav">
+    <div class="biz-brand">Golden Crust Bakery &amp; Deli</div>
+    <div class="biz-tabs">
+      <button class="biz-tab active" onclick="filterDemo('all', this)">Page 1: Full Catalog</button>
+      <button class="biz-tab" onclick="filterDemo('bakery', this)">Page 2: Fresh Bakery</button>
+      <button class="biz-tab" onclick="filterDemo('platters', this)">Page 3: Catering Platters</button>
+      <button class="biz-tab" onclick="filterDemo('gifts', this)">Page 4: Artisan Gifts</button>
+      <button class="biz-tab" onclick="document.getElementById('contactModal').classList.add('open')">Page 5: Animated Contact Pop-Up</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="biz-hero">
+      <div>
+        <span style="background:rgba(251,191,36,0.2); color:#fde68a; padding:0.3rem 0.85rem; border-radius:999px; font-size:0.8rem; font-weight:800;">MULTI-PAGE BUSINESS SHOWCASE</span>
+        <h1>Showcase Up to 5 Linked Pages &amp; 25 Product Cards</h1>
+        <p style="color:#fde68a;">Ideal for bakeries, restaurants, boutiques, and local shops that want interactive category tabs, photo galleries, and animated contact pop-ups.</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.08); border-radius:20px; padding:1.6rem; border:1px solid rgba(255,255,255,0.18);">
+        <strong>Included in R3,800 / $240 USD:</strong>
+        <ul style="padding-left:1.2rem; margin:0.6rem 0 0; color:#fef3c7;">
+          <li>Up to 5 linked pages + category filter tabs</li>
+          <li>Up to 25 product / photo cards</li>
+          <li>Animated contact pop-up modals</li>
+          <li>Free Vercel / Netlify hosting + Google SEO</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="filter-pills">
+      <button class="pill-btn active" onclick="filterDemo('all', this)">All Products</button>
+      <button class="pill-btn" onclick="filterDemo('bakery', this)">Fresh Bakery</button>
+      <button class="pill-btn" onclick="filterDemo('platters', this)">Catering Platters</button>
+      <button class="pill-btn" onclick="filterDemo('gifts', this)">Artisan Gifts</button>
+    </div>
+
+    <div class="catalog-grid" id="demoGrid">
+      <div class="item-card" data-cat="bakery">
+        <div class="item-thumb">Fresh Bakery Photo</div>
+        <div class="item-body">
+          <span class="item-price">R35</span>
+          <h3>Artisan Butter Croissants</h3>
+          <p>Freshly baked every morning with golden flaky layers.</p>
+        </div>
+      </div>
+      <div class="item-card" data-cat="bakery">
+        <div class="item-thumb">Gourmet Pie Photo</div>
+        <div class="item-body">
+          <span class="item-price">R28</span>
+          <h3>Signature Steak &amp; Pepper Pie</h3>
+          <p>Slow-cooked tender beef in rich pepper gravy.</p>
+        </div>
+      </div>
+      <div class="item-card" data-cat="platters">
+        <div class="item-thumb">Catering Platter Photo</div>
+        <div class="item-body">
+          <span class="item-price">R340</span>
+          <h3>Executive Office Platter (30 pc)</h3>
+          <p>Mixed savoury pastries, wraps, and mini quiches.</p>
+        </div>
+      </div>
+      <div class="item-card" data-cat="gifts">
+        <div class="item-thumb">Artisan Gift Photo</div>
+        <div class="item-body">
+          <span class="item-price">R85</span>
+          <h3>Handcrafted Planter &amp; Treat Box</h3>
+          <p>Custom gift arrangement for birthdays and events.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Animated contact preview modal -->
+  <div class="modal-bg" id="contactModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box">
+      <h2 style="font-family:'Fraunces', serif; margin-top:0;">Animated Contact Pop-Up</h2>
+      <p>Visitors can tap directly to call, open WhatsApp, or view your Google Maps location without leaving the page.</p>
+      <p><strong>082 000 0000 • Your Shop Address</strong></p>
+      <button class="pill-btn active" onclick="document.getElementById('contactModal').classList.remove('open')">Close Preview</button>
+    </div>
+  </div>
+
+  <!-- Category filter logic -->
+  <script>
+    function filterDemo(cat, btn) {
+      document.querySelectorAll('.biz-tab, .pill-btn').forEach(function (b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#demoGrid .item-card').forEach(function (card) {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+    
+  </script>
+  <!-- Shared quote state manager -->
+  <script src="quote.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Example / Demo Page: Online Store E-Commerce (R7,500+) | Liezel.dev</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Sticky Liezel.dev demo preview bar */
+    .dev-demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0b1120;
+      color: #f8fafc;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .back-link { color: #38bdf8; font-weight: 700; text-decoration: none; }
+    .demo-badge {
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .request-pkg-btn {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .store-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.4rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .cart-trigger {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .store-layout {
+      max-width: 1200px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.4rem;
+    }
+    .prod-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 1.4rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+    .prod-icon {
+      height: 130px;
+      background: #f1f5f9;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+    .add-btn {
+      width: 100%;
+      margin-top: 0.85rem;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: #1d4ed8; }
+
+    .cart-panel {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 1.6rem;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.95rem;
+    }
+    .checkout-btn {
+      width: 100%;
+      margin-top: 1.2rem;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .gateway-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .gateway-badges span {
+      background: #f1f5f9;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+    }
+    @media (max-width: 860px) {
+      .store-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Top Liezel.dev preview banner -->
+  <div class="dev-demo-bar">
+    <a href="services.html" class="back-link">← Back to Website Packages</a>
+    <span class="demo-badge">EXAMPLE / DEMO PAGE • Online Store E-Commerce Tier (R7,500+ / $450+ USD)</span>
+    <button type="button" class="request-pkg-btn" onclick="selectPackage('Online Store • E-Commerce')">Select Online Store Package for Quote →</button>
+  </div>
+
+  <header class="store-header">
+    <div>
+      <strong style="font-size:1.35rem;">NOVA APPAREL &amp; GOODS</strong>
+      <span style="display:block; font-size:0.85rem; color:#64748b;">Interactive Cart &amp; Payment Gateway Demo</span>
+    </div>
+    <div class="cart-trigger" id="cartBadge">Cart (0 items)</div>
+  </header>
+
+  <main class="store-layout">
+    <div>
+      <h2 style="margin-top:0;">Click "Add to Cart" to Test Live Totals</h2>
+      <div class="products-grid">
+        <div class="prod-card">
+          <div class="prod-icon">Product Photo 01</div>
+          <strong>Urban Runner Sneakers</strong>
+          <p style="color:#64748b; font-size:0.9rem;">Lightweight breathable everyday trainers.</p>
+          <strong style="color:#2563eb; font-size:1.2rem;">R890</strong>
+          <button class="add-btn" onclick="addItem('Urban Runner Sneakers', 890)">+ Add to Cart</button>
+        </div>
+        <div class="prod-card">
+          <div class="prod-icon">Product Photo 02</div>
+          <strong>Everyday Commuter Pack</strong>
+          <p style="color:#64748b; font-size:0.9rem;">Water-resistant laptop &amp; travel backpack.</p>
+          <strong style="color:#2563eb; font-size:1.2rem;">R650</strong>
+          <button class="add-btn" onclick="addItem('Everyday Commuter Pack', 650)">+ Add to Cart</button>
+        </div>
+        <div class="prod-card">
+          <div class="prod-icon">Product Photo 03</div>
+          <strong>Minimalist Chrono Watch</strong>
+          <p style="color:#64748b; font-size:0.9rem;">Stainless steel case with leather strap.</p>
+          <strong style="color:#2563eb; font-size:1.2rem;">R1,150</strong>
+          <button class="add-btn" onclick="addItem('Minimalist Chrono Watch', 1150)">+ Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="cart-panel">
+      <h3 style="margin-top:0;">Live Shopping Cart</h3>
+      <div id="cartItems">
+        <p style="color:#64748b; font-size:0.95rem;">Your demo cart is empty — add an item on the left to test checkout.</p>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.2rem; margin-top:1rem;">
+        <span>Total:</span>
+        <span id="cartTotal">R0</span>
+      </div>
+      <button class="checkout-btn" onclick="alert('Demo Checkout: In your live store, this connects directly to PayFast, Yoco, or Stripe with automated order confirmation emails!')">Proceed to Secure Checkout →</button>
+      <div class="gateway-badges">
+        <span>PayFast</span>
+        <span>Yoco</span>
+        <span>Stripe</span>
+        <span>Automated Receipts</span>
+        <span>Privacy &amp; Refund Policies</span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Live cart calculation logic -->
+  <script>
+    const cart = [];
+    function addItem(name, price) {
+      cart.push({ name: name, price: price });
+      renderCart();
+    }
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = 'Cart (' + cart.length + ' item' + (cart.length === 1 ? '' : 's') + ')';
+      if (!cart.length) return;
+      let sum = 0;
+      box.innerHTML = cart.map(function (item) {
+        sum += item.price;
+        return '<div class="cart-row"><span>' + item.name + '</span><strong>R' + item.price.toLocaleString() + '</strong></div>';
+      }).join('');
+      totalEl.textContent = 'R' + sum.toLocaleString();
+    }
+  </script>
+  <!-- Shared quote state manager -->
+  <script src="quote.js"></script>
+</body>
+</html>

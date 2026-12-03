@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Packages &amp; Pricing | Liezel Magda Goosen</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Animated Cyber Grid & Glow Orbs -->
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb-cyan"></div>
+  <div class="glow-orb orb-purple"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>LIEZEL<strong>.DEV</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">← Home</a>
+        <a href="index.html#arcade">Playable Arcade</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="extras.html" class="btn btn-secondary btn-sm">Extras &amp; Add-Ons</a>
+        <a href="https://lelimatrading.co.za" target="_blank" rel="noopener" class="btn btn-nav">See Live Client Site ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dedicated Pricing Packages Section -->
+  <section class="section pricing-section">
+    <div class="container">
+      <div class="section-head reveal visible">
+        <span class="eyebrow">Custom Web Development Services</span>
+        <h2>Need a Website for Your Business?</h2>
+        <p>Fast, mobile-friendly, custom-animated websites built for South African and international businesses—without inflated agency fees. Preview a layout or select a package below to build your official quote!</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Tier 1 -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Starter Showcase • 1-Page</span>
+          <div class="price-tag">R2,200 <span>/ $140 USD</span></div>
+          <p class="price-sub">Ideal for local services, salons, trades, and solo entrepreneurs.</p>
+          <ul class="feature-list">
+            <li>• Mobile-first responsive 1-page design</li>
+            <li>• Up to 4 custom sections</li>
+            <li>• Smooth button &amp; scroll animations</li>
+            <li>• Direct Call, WhatsApp &amp; Google Maps buttons</li>
+            <li>• 2 free rounds of tweaks</li>
+          </ul>
+          <a href="demo-starter.html" class="btn btn-secondary btn-full">Preview Starter Layout</a>
+          <button type="button" class="btn btn-secondary btn-full" style="margin-top:0.55rem;" data-select-package="Starter Showcase • 1-Page" onclick="selectPackage('Starter Showcase • 1-Page')">Select Package for Quote</button>
+        </article>
+
+        <!-- Tier 2 -->
+        <article class="glass-card price-card popular reveal visible">
+          <div class="popular-ribbon">MOST POPULAR</div>
+          <span class="tier-name">Business Showcase • Up to 5 Pages</span>
+          <div class="price-tag">R3,800 <span>/ $240 USD</span></div>
+          <p class="price-sub">Built like Lelima Trading—perfect for shops, restaurants &amp; galleries.</p>
+          <ul class="feature-list">
+            <li>• Everything in Starter Showcase</li>
+            <li>• Up to 5 linked pages + category filter tabs</li>
+            <li>• Up to 25 product / photo cards</li>
+            <li>• Animated contact pop-up modals</li>
+            <li>• Free Vercel/Netlify hosting setup + Google SEO</li>
+          </ul>
+          <a href="demo-business.html" class="btn btn-primary btn-full">Preview Business Layout</a>
+          <button type="button" class="btn btn-secondary btn-full" style="margin-top:0.55rem;" data-select-package="Business Showcase • Up to 5 Pages" onclick="selectPackage('Business Showcase • Up to 5 Pages')">Select Package for Quote</button>
+        </article>
+
+        <!-- Tier 3 -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Online Store • E-Commerce</span>
+          <div class="price-tag">R7,500+ <span>/ $450+ USD</span></div>
+          <p class="price-sub">Sell products online with South African or international card checkout.</p>
+          <ul class="feature-list">
+            <li>• Interactive shopping cart &amp; totals</li>
+            <li>• PayFast, Yoco, or Stripe payment integration</li>
+            <li>• Automated order confirmation setup</li>
+            <li>• Legal policies (Privacy, Refunds, Terms)</li>
+            <li>• Optional monthly care plan available</li>
+          </ul>
+          <a href="demo-store.html" class="btn btn-secondary btn-full">Preview Store Layout</a>
+          <button type="button" class="btn btn-secondary btn-full" style="margin-top:0.55rem;" data-select-package="Online Store • E-Commerce" onclick="selectPackage('Online Store • E-Commerce')">Select Package for Quote</button>
+        </article>
+      </div>
+
+      <p class="pricing-note reveal visible">
+        *Note: Every package includes <strong>2 free rounds of tweaks</strong>; additional tweak rounds (text, colors, photos, or resizing) are <strong>R150 / $10 USD per round</strong>. Domain registration (e.g., <code>.co.za</code> at ~R99/year or <code>.com</code> at ~$12/year) is registered directly in the client’s name. 50% deposit required to begin; 50% upon launch.
+      </p>
+    </div>
+  </section>
+
+  <!-- Direct Inquiry Banner -->
+  <section class="section contact-sec">
+    <div class="container">
+      <div class="contact-banner reveal visible">
+        <span class="eyebrow">Want to Add Extras Before Sending?</span>
+        <h2>Browse Optional Add-Ons or Send Your Quote Request</h2>
+        <p>Select a package above, add any optional extras on the Add-Ons page, and send everything together via WhatsApp or Email for an official quote.</p>
+        <div class="contact-btns">
+          <a href="extras.html" class="btn btn-primary btn-shimmer">
+            <span>Browse Extras &amp; Add-Ons →</span>
+          </a>
+          <button type="button" onclick="openPrefilledWhatsApp()" class="btn btn-secondary">
+            <span>Send Quote via WhatsApp</span>
+          </button>
+          <button type="button" onclick="openPrefilledQuoteEmail()" class="btn btn-ghost">
+            <span>Email: liezelgoosen9@gmail.com</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <footer class="footer">
+  <div class="container">
+    <p>© 2026 <strong>Liezel Magda Goosen</strong> • Software &amp; Game Developer • South Africa • <a href="privacy.html" style="color:var(--cyan);">Privacy Policy</a></p>
+  </div>
+</footer>
+
+  <script src="quote.js"></script>
+</body>
+</html>

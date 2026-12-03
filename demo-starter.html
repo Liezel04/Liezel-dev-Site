@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starter Showcase Demo (R2,200) | Built by Liezel.dev</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background: #fdfbf7;
+      color: #1e1b18;
+      line-height: 1.6;
+    }
+
+    /* Sticky Liezel.dev demo preview bar */
+    .dev-demo-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0b1120;
+      color: #f8fafc;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    }
+    .dev-demo-bar a { text-decoration: none; }
+    .back-link {
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .demo-badge {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .request-pkg-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-weight: 800;
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Sample single-page client layout styles */
+    .client-nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .client-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #292524;
+    }
+    .client-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .client-links a {
+      text-decoration: none;
+      color: #57534e;
+      font-weight: 600;
+    }
+    .client-hero {
+      max-width: 1180px;
+      margin: 1rem auto 3.5rem;
+      padding: 4.5rem 2.5rem;
+      background: linear-gradient(135deg, #292524 0%, #44403c 100%);
+      color: #fafaf9;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(41, 37, 36, 0.18);
+    }
+    .client-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      margin: 0.5rem 0 1rem;
+      line-height: 1.12;
+    }
+    .client-hero p {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      color: #d6d3d1;
+      font-size: 1.12rem;
+    }
+    .client-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .btn-gold {
+      background: #d97706;
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.25s ease;
+    }
+    .btn-gold:hover { transform: translateY(-3px); }
+    .btn-outline-light {
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .section-box {
+      max-width: 1180px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: #78716c;
+      margin-bottom: 2.5rem;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.6rem;
+    }
+    .service-card {
+      background: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 20px;
+      padding: 1.8rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+      transition: transform 0.25s ease;
+    }
+    .service-card:hover { transform: translateY(-6px); }
+    .service-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #d97706;
+      margin-top: 0.75rem;
+      display: block;
+    }
+
+    .contact-strip {
+      background: #f5f5f4;
+      border-radius: 24px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Liezel.dev preview banner -->
+  <div class="dev-demo-bar">
+    <a href="services.html" class="back-link">← Back to Website Packages</a>
+    <span class="demo-badge">Live Demo: 1. Starter Showcase (R2,200 / $140 USD)</span>
+    <button type="button" class="request-pkg-btn" onclick="selectPackage('Starter Showcase • 1-Page')">Select Starter Package for Quote →</button>
+  </div>
+
+  <!-- Sample single-page client website -->
+  <nav class="client-nav">
+    <div class="client-logo">Velvet &amp; Glow Studio</div>
+    <div class="client-links">
+      <a href="#services">Services</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="client-hero">
+    <span style="text-transform:uppercase; letter-spacing:0.12em; font-size:0.82rem; color:#fbbf24; font-weight:700;">Sample 1-Page Business Website</span>
+    <h1>Your Business Name, Tagline &amp; Booking Call-to-Action</h1>
+    <p>Everything your customers need on one fast, mobile-friendly scrolling page—with smooth hover animations, clear pricing, and direct tap-to-call &amp; WhatsApp buttons.</p>
+    <div class="client-cta-row">
+      <a href="#contact" class="btn-gold">Tap to Call / WhatsApp</a>
+      <a href="#services" class="btn-outline-light">View Services &amp; Rates</a>
+    </div>
+  </header>
+
+  <section class="section-box" id="services">
+    <h2 class="section-title">Section 2: Your Services &amp; Pricing</h2>
+    <p class="section-sub">Clean, easy-to-read cards tailored to your trade, salon, tutoring, or consulting business.</p>
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>Signature Package</h3>
+        <p>Clear description of your most popular service so clients know exactly what they get.</p>
+        <span class="service-price">From R350</span>
+      </div>
+      <div class="service-card">
+        <h3>Express Session</h3>
+        <p>Fast turnaround option ideal for busy weekday clients and walk-in bookings.</p>
+        <span class="service-price">From R200</span>
+      </div>
+      <div class="service-card">
+        <h3>Full Makeover / Call-Out</h3>
+        <p>Complete end-to-end service package with transparent upfront pricing.</p>
+        <span class="service-price">From R650</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-box" id="why-us">
+    <h2 class="section-title">Section 3: Why Choose Your Business</h2>
+    <p class="section-sub">Build instant trust with customer highlights, operating hours, and service areas.</p>
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>5-Star Local Reputation</h3>
+        <p>Showcase real client testimonials and years of hands-on experience.</p>
+      </div>
+      <div class="service-card">
+        <h3>Mobile-First Speed</h3>
+        <p>Loads in under 1 second on smartphones, tablets, and desktop computers.</p>
+      </div>
+      <div class="service-card">
+        <h3>Free SSL &amp; Hosting Setup</h3>
+        <p>Deployed live with Google search indexing included in your R2,200 package.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-box" id="contact">
+    <div class="contact-strip">
+      <div>
+        <h2 style="font-family:'Playfair Display', serif; margin-top:0;">Section 4: Direct Contact &amp; Maps</h2>
+        <p>Customers tap once on their phone to call you, message you on WhatsApp, or open Google Maps directions.</p>
+        <p><strong>Location:</strong> Your Street Address, Your City<br><strong>Hours:</strong> Mon–Fri 08:00–17:00 • Sat 08:30–13:00</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.85rem;">
+        <a href="#contact" class="btn-gold" style="text-align:center;">Call Directly: 082 000 0000</a>
+        <a href="#contact" class="btn-gold" style="background:#15803d; text-align:center;">Chat on WhatsApp</a>
+        <button type="button" class="btn-gold" style="background:#0f172a; border:none; cursor:pointer; font-family:inherit; font-size:1rem;" onclick="selectPackage('Starter Showcase • 1-Page')">Like This Layout? Select Starter Package for Quote →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shared quote state manager -->
+  <script src="quote.js"></script>
+</body>
+</html>

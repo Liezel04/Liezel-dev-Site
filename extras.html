@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Extras &amp; Add-Ons | Liezel Magda Goosen</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Background decorative grid and ambient glow layers -->
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb-cyan"></div>
+  <div class="glow-orb orb-purple"></div>
+
+  <!-- Primary site navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>LIEZEL<strong>.DEV</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">← Home</a>
+        <a href="services.html">Website Packages</a>
+        <a href="https://lelimatrading.co.za" target="_blank" rel="noopener" class="btn btn-nav">See Live Client Site ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Optional upgrades and add-ons grid -->
+  <section class="section pricing-section">
+    <div class="container">
+      <div class="section-head reveal visible">
+        <span class="eyebrow">Optional Upgrades &amp; Custom Features</span>
+        <h2>Website Extras &amp; Add-Ons</h2>
+        <p>Click any add-on below to attach it to your selected website package—everything combines into one single quote request via WhatsApp or Email.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Add-On 1: Admin Dashboard -->
+        <article class="glass-card price-card popular reveal visible">
+          <div class="popular-ribbon">MOST REQUESTED</div>
+          <span class="tier-name">Live Database Control</span>
+          <h3 style="margin-top:0.35rem;">Admin Price &amp; Stock Dashboard</h3>
+          <div class="price-tag">R950 <span>/ $60 USD</span></div>
+          <p class="price-sub">Built like Lelima Trading—update your own prices and stock from your phone anytime without touching code.</p>
+          <ul class="feature-list">
+            <li>• Password-protected /admin login screen</li>
+            <li>• Real-time Supabase database sync</li>
+            <li>• Category filters &amp; instant price updates</li>
+            <li>• Works on smartphone, tablet &amp; PC</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Admin Price &amp; Stock Dashboard" onclick="toggleExtra('Admin Price &amp; Stock Dashboard')">Add Extra to Quote</button>
+        </article>
+
+        <!-- Add-On 2: Custom Mini-Game or Calculator -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Interactive Engagement</span>
+          <h3 style="margin-top:0.35rem;">Custom Mini-Game or Calculator</h3>
+          <div class="price-tag">R750 <span>/ $50 USD</span></div>
+          <p class="price-sub">Keep visitors engaged longer with a custom branded mini-game or instant service price estimator.</p>
+          <ul class="feature-list">
+            <li>• Custom HTML5 Canvas mini-game or promo spinner</li>
+            <li>• Or interactive booking / quote price calculator</li>
+            <li>• Mobile touch &amp; desktop mouse/keyboard ready</li>
+            <li>• Styled to match your brand colors</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Custom Mini-Game or Calculator" onclick="toggleExtra('Custom Mini-Game or Calculator')">Add Extra to Quote</button>
+        </article>
+
+        <!-- Add-On 3: Additional Linked Page -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Page Expansion</span>
+          <h3 style="margin-top:0.35rem;">Additional Linked HTML Page</h3>
+          <div class="price-tag">R350 <span>/ page ($25 USD)</span></div>
+          <p class="price-sub">Need a dedicated page for specials, FAQs, team bios, or a separate service department?</p>
+          <ul class="feature-list">
+            <li>• 1 extra custom-designed responsive page</li>
+            <li>• Added cleanly to your top navigation menu</li>
+            <li>• Consistent brand colors, fonts &amp; animations</li>
+            <li>• Custom page title &amp; search description</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Additional Linked HTML Page" onclick="toggleExtra('Additional Linked HTML Page')">Add Extra to Quote</button>
+        </article>
+
+        <!-- Add-On 4: Extra Product or Photo Cards -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Catalog Expansion</span>
+          <h3 style="margin-top:0.35rem;">Extra Product / Photo Cards</h3>
+          <div class="price-tag">R250 <span>/ 15-card bundle</span></div>
+          <p class="price-sub">Need just 1 or 2 extra items? Add individual cards at <strong>R30 per card</strong> ($2 USD) or save with the 15-card bundle ($18 USD).</p>
+          <ul class="feature-list">
+            <li>• 15-card bundle for R250 (saves R200)</li>
+            <li>• Or pay-as-you-go at R30 per individual card</li>
+            <li>• Includes photo, title, price &amp; description</li>
+            <li>• Smooth hover zoom &amp; category filter support</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Extra Product / Photo Cards" onclick="toggleExtra('Extra Product / Photo Cards')">Add Extra to Quote</button>
+        </article>
+
+        <!-- Add-On 5: Copywriting & Photo Optimization -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Launch Polish</span>
+          <h3 style="margin-top:0.35rem;">Copywriting &amp; Photo Optimization</h3>
+          <div class="price-tag">R350 <span>/ $25 USD</span></div>
+          <p class="price-sub">Don't have written text or fast web images ready? I'll write and optimize everything for you.</p>
+          <ul class="feature-list">
+            <li>• Clear headlines &amp; service descriptions</li>
+            <li>• Photo cropping, resizing &amp; fast web compression</li>
+            <li>• Consistent brand tone across every page</li>
+            <li>• Faster load times on mobile data</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Copywriting &amp; Photo Optimization" onclick="toggleExtra('Copywriting &amp; Photo Optimization')">Add Extra to Quote</button>
+        </article>
+
+        <!-- Add-On 6: Monthly Care & Update Plan -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Ongoing Support</span>
+          <h3 style="margin-top:0.35rem;">Monthly Care &amp; Update Plan</h3>
+          <div class="price-tag">R250 <span>/ month ($18/mo)</span></div>
+          <p class="price-sub">Hands-free peace of mind whenever you want seasonal specials, photos, or hours updated.</p>
+          <ul class="feature-list">
+            <li>• Up to 4 content, photo, or price updates per month</li>
+            <li>• Priority email &amp; WhatsApp support</li>
+            <li>• GitHub backup &amp; hosting uptime monitoring</li>
+            <li>• Cancel anytime — no long-term lock-in</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Monthly Care &amp; Update Plan" onclick="toggleExtra('Monthly Care &amp; Update Plan')">Add Extra to Quote</button>
+        </article>
+
+        <!-- Add-On 7: Additional Tweak Round -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Design Revisions</span>
+          <h3 style="margin-top:0.35rem;">Extra Round of Website Tweaks</h3>
+          <div class="price-tag">R150 <span>/ round ($10 USD)</span></div>
+          <p class="price-sub">Every package includes 2 free tweak rounds—need a 3rd round or post-launch polish? Add extra rounds anytime.</p>
+          <ul class="feature-list">
+            <li>• Text, heading &amp; pricing updates</li>
+            <li>• Color palette &amp; button style adjustments</li>
+            <li>• Photo replacements &amp; element resizing</li>
+            <li>• Fast turnaround across mobile &amp; desktop</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Extra Round of Website Tweaks" onclick="toggleExtra('Extra Round of Website Tweaks')">Add Extra to Quote</button>
+        </article>
+
+        <!-- Add-On 8: Website Fixes & Speed/Mobile Polish -->
+        <article class="glass-card price-card reveal visible">
+          <span class="tier-name">Site Repair &amp; Optimization</span>
+          <h3 style="margin-top:0.35rem;">Website Fixes &amp; Mobile Polish</h3>
+          <div class="price-tag">From R350 <span>/ $25 USD</span></div>
+          <p class="price-sub">For existing HTML, CSS, JavaScript, React, Next.js, or TypeScript sites. Full redesigns are quoted under main packages.</p>
+          <ul class="feature-list">
+            <li>• Fix broken buttons, links &amp; navigation menus</li>
+            <li>• Resize undersized photos &amp; text on mobile or PC</li>
+            <li>• Speed up slow loading times &amp; compress heavy images</li>
+            <li>• Final price quoted after inspecting your current site</li>
+          </ul>
+          <button type="button" class="btn btn-secondary btn-full" data-toggle-extra="Website Fixes &amp; Mobile Polish (HTML/CSS/JS/React/Next.js)" onclick="toggleExtra('Website Fixes &amp; Mobile Polish (HTML/CSS/JS/React/Next.js)')">Add Extra to Quote</button>
+        </article>
+      </div>
+
+      <p class="pricing-note reveal visible">
+        *All add-ons can be included with your initial build or requested later at any time.
+      </p>
+    </div>
+  </section>
+
+  <!-- Three-step order workflow summary -->
+  <section class="section contact-sec">
+    <div class="container">
+      <div class="contact-banner reveal visible">
+        <span class="eyebrow">Simple 3-Step Process</span>
+        <h2>How Your Website Build Works</h2>
+        <p><strong>1. Choose Your Package &amp; Add-Ons:</strong> Select your main tier and toggle any extras you want included.<br>
+        <strong>2. Send Your Selection:</strong> Use the bottom quote bar to send your choices via WhatsApp or Email.<br>
+        <strong>3. Receive Your Official Quote:</strong> Get an itemized quote and clear timeline (50% deposit to start, 50% on launch).</p>
+        <div class="contact-btns">
+          <a href="services.html" class="btn btn-primary btn-shimmer">
+            <span>← Back to Website Packages</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>Liezel Magda Goosen</strong> • Software &amp; Game Developer • South Africa • <a href="privacy.html" style="color:var(--cyan);">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <!-- Shared quote builder state and WhatsApp/Email dispatch -->
+  <script src="quote.js"></script>
+</body>
+</html>
